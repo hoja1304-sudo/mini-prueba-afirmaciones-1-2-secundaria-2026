@@ -73,6 +73,16 @@ El `.tex` es la fuente maestra. No corregir solamente el PDF o solamente el HTML
 - En LaTeX, colocar la autoria en la portada o encabezado principal, antes de instrucciones o items.
 - En HTML, colocar la autoria en la pantalla inicial, cerca del titulo principal, con estilo discreto y responsive.
 
+## Publicacion en GitHub
+
+- Cuando el usuario pida guardar o compartir una prueba, preparar el proyecto para GitHub de forma eficiente:
+  - Crear o actualizar `.gitignore` para excluir carpetas temporales, caches, auxiliares de LaTeX y videos originales pesados que no use el HTML final.
+  - Incluir los productos finales necesarios para compartir: `.html`, `.pdf`, `.tex`, `index.html`, `.nojekyll` y medios optimizados que use la pagina.
+  - Usar `index.html` como entrada corta para GitHub Pages, redirigiendo o enlazando al HTML principal.
+  - Crear commit, subir a `origin/main`, activar GitHub Pages desde la rama `main` y verificar que el sitio publique con estado `built`.
+  - Entregar al usuario el enlace de GitHub Pages, preferiblemente el enlace raiz corto, para compartir por celular.
+- Si el repositorio todavia no existe, crearlo como publico con GitHub CLI, usando un nombre corto, legible y relacionado con la prueba.
+
 ## Compilacion y verificacion
 
 - Compilar los `.tex` con MiKTeX disponible en el entorno.
