@@ -1,0 +1,559 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+\geometry{letterpaper, margin=2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*}
+
+\newcommand{\puntografico}{2.2pt}
+\newcommand{\puntoSolo}[1]{\node[circle,fill,inner sep=\puntografico,outer sep=0pt] at (#1) {};}
+\newcommand{\puntoEtiqueta}[3]{\node[circle,fill,inner sep=\puntografico,outer sep=0pt] at (#1) {}; \node[#2] at (#1) {#3};}
+\tikzset{figbase/.style={line cap=round,line join=round,every node/.style={font=\sffamily\small}}}
+\newcommand{\opcionmath}[2]{\item[#1)] $#2$}
+
+\newcommand{\planoCirc}[9]{%
+\begin{tikzpicture}[scale=#9]
+  \path[use as bounding box] (-0.14*#3-0.14*#1,-0.35*#3) rectangle (#1+#3+0.45*#3,#2+#3+0.55*#3);
+  \draw[<->, thick] (-0.12*#3,0) -- (#1+#3+0.3*#3,0);
+  \draw[<->, thick] (0,-0.25*#3) -- (0,#2+#3+0.35*#3);
+  \node[anchor=west] at (#1+#3+0.33*#3,-0.08*#3) {$x$ (este)};
+  \node[anchor=south east] at (0.32*#3,#2+#3+0.4*#3) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$#5$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[thick] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{anchor=south west, inner sep=1pt}{$#4$}
+  #8
+  \node[anchor=north] at (#1,0) {$#6$};
+  \node[anchor=east] at (0,#2) {$#7$};
+\end{tikzpicture}}
+
+\newcommand{\planoSimpleCirc}[9]{%
+\begin{tikzpicture}[scale=#9]
+  \path[use as bounding box] (-2,-2) rectangle (#1+#3+3,#2+#3+3);
+  \draw[->, thick] (-1,0) -- (#1+#3+2,0);
+  \draw[->, thick] (0,-1) -- (0,#2+#3+2);
+  \node[anchor=west] at (#1+#3+2.1,-0.18) {$x$ (este)};
+  \node[anchor=south east] at (1,#2+#3+2.1) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$#5$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{anchor=south west, inner sep=1pt}{$#4$}
+  #8
+  \node[anchor=north] at (#1,0) {$#6$};
+  \node[anchor=east] at (0,#2) {$#7$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafUno}[3]{%
+\planoCirc{#1}{#2}{#3}{M}{P}{#1}{#2}{\puntoSolo{{#1+#3},#2}} {0.012}}
+
+\newcommand{\itemunoA}{%
+\begin{tikzpicture}[scale=0.014,figbase]
+  \path[use as bounding box] (-60,-70) rectangle (410,340);
+  \draw[->, thick] (0,-55) -- (0,330);
+  \draw[->, thick] (-55,0) -- (390,0);
+  \node[anchor=west] at (395,10) {$x$ (este)};
+  \node[anchor=south west] at (-18,325) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (200,0) -- (200,150);
+  \draw[dashed] (350,0) -- (350,150);
+  \draw[dashed] (0,150) -- (350,150);
+  \draw[thick] (200,150) circle (150);
+  \puntoEtiqueta{200,150}{above}{$M$}
+  \puntoSolo{350,150}
+  \node[anchor=north] at (200,0) {$200$};
+  \node[anchor=north] at (350,0) {$350$};
+  \node[anchor=east] at (0,150) {$150$};
+\end{tikzpicture}}
+
+\newcommand{\itemunoB}{%
+\begin{tikzpicture}[scale=0.014,figbase]
+  \path[use as bounding box] (-60,-70) rectangle (365,310);
+  \draw[->, thick] (0,-50) -- (0,285);
+  \draw[->, thick] (-55,0) -- (345,0);
+  \node[anchor=west] at (350,10) {$x$ (este)};
+  \node[anchor=south west] at (-18,280) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (200,0) -- (200,150);
+  \draw[dashed] (300,0) -- (300,150);
+  \draw[dashed] (0,150) -- (300,150);
+  \draw[thick] (200,150) circle (100);
+  \puntoEtiqueta{200,150}{above}{$M$}
+  \puntoSolo{300,150}
+  \node[anchor=north] at (200,0) {$200$};
+  \node[anchor=north] at (300,0) {$300$};
+  \node[anchor=east] at (0,150) {$150$};
+\end{tikzpicture}}
+
+\newcommand{\itemunoC}{%
+\begin{tikzpicture}[scale=0.014,figbase]
+  \path[use as bounding box] (-70,-70) rectangle (310,270);
+  \draw[->, thick] (-55,0) -- (290,0);
+  \draw[->, thick] (0,-50) -- (0,255);
+  \node[anchor=west] at (295,10) {$x$ (este)};
+  \node[anchor=south west] at (-18,250) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (200,0) -- (200,200);
+  \draw[dashed] (0,150) -- (200,150);
+  \draw[dashed] (0,200) -- (200,200);
+  \draw[thick] (200,150) circle (50);
+  \puntoEtiqueta{200,150}{right}{$M$}
+  \puntoSolo{200,200}
+  \node[anchor=north] at (200,0) {$200$};
+  \node[anchor=east] at (0,150) {$150$};
+  \node[anchor=east] at (0,200) {$200$};
+\end{tikzpicture}}
+
+\newcommand{\itemunoD}{%
+\begin{tikzpicture}[scale=0.014,figbase]
+  \path[use as bounding box] (-60,-70) rectangle (340,365);
+  \draw[->, thick] (0,-50) -- (0,340);
+  \draw[->, thick] (-55,0) -- (315,0);
+  \node[anchor=west] at (320,10) {$x$ (este)};
+  \node[anchor=south west] at (-18,335) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (150,0) -- (150,200);
+  \draw[dashed] (0,200) -- (250,200);
+  \draw[dashed] (250,0) -- (250,200);
+  \draw[thick] (150,200) circle (100);
+  \puntoEtiqueta{150,200}{above}{$M$}
+  \puntoSolo{250,200}
+  \node[anchor=north] at (150,0) {$150$};
+  \node[anchor=north] at (250,0) {$250$};
+  \node[anchor=east] at (0,200) {$200$};
+\end{tikzpicture}}
+
+\newcommand{\itemdosgrafico}{%
+\begin{tikzpicture}[scale=0.135,figbase]
+  \path[use as bounding box] (-7,-4) rectangle (42,32);
+  \draw[->, thick] (-5,0) -- (38,0);
+  \draw[->, thick] (0,-4) -- (0,31);
+  \node[anchor=west] at (38.4,0.35) {$x$ (este)};
+  \node[anchor=south west] at (-2.2,31.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$F$}
+  \draw[dashed] (12,0) -- (12,18);
+  \draw[dashed] (24,0) -- (24,18);
+  \draw[dashed] (0,18) -- (24,18);
+  \draw[line width=1.15pt, gray!65!black] (24,18) circle (12);
+  \puntoSolo{12,18}
+  \puntoEtiqueta{24,18}{above}{$G$}
+  \node[anchor=north] at (12,0) {$12$};
+  \node[anchor=north] at (24,0) {$24$};
+  \node[anchor=east] at (0,18) {$18$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCuatro}[3]{%
+\begin{tikzpicture}[scale=0.115,figbase]
+  \path[use as bounding box] (-5,-5) rectangle (#1+#3+9,#2+#3+8);
+  \draw[->, thick] (-3,0) -- (#1+#3+6,0);
+  \draw[->, thick] (0,-3) -- (0,#2+#3+5);
+  \node[anchor=west] at (#1+#3+6.2,0.25) {$x$ (este)};
+  \node[anchor=south west] at (-1.4,#2+#3+5.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$D$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] ({#1+#3},0) -- ({#1+#3},#2);
+  \draw[dashed] (0,#2) -- ({#1+#3},#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above}{$T$}
+  \puntoSolo{{#1+#3},#2}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=north] at ({#1+#3},0) {$\pgfmathparse{int(#1+#3)}\pgfmathresult$};
+  \node[anchor=east] at (0,#2) {$#2$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCuatroTop}[3]{%
+\begin{tikzpicture}[scale=0.115,figbase]
+  \path[use as bounding box] (-5,-5) rectangle (#1+#3+9,#2+#3+8);
+  \draw[->, thick] (-3,0) -- (#1+#3+6,0);
+  \draw[->, thick] (0,-3) -- (0,#2+#3+5);
+  \node[anchor=west] at (#1+#3+6.2,0.25) {$x$ (este)};
+  \node[anchor=south west] at (-1.4,#2+#3+5.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$D$}
+  \draw[dashed] (#1,0) -- (#1,{#2+#3});
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[dashed] (0,{#2+#3}) -- (#1,{#2+#3});
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{right}{$T$}
+  \puntoSolo{#1,{#2+#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+  \node[anchor=east] at (0,{#2+#3}) {$\pgfmathparse{int(#2+#3)}\pgfmathresult$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCuatroRight}[3]{%
+\begin{tikzpicture}[scale=0.115,figbase]
+  \path[use as bounding box] (-5,-5) rectangle (#1+#3+9,#2+#3+8);
+  \draw[->, thick] (-3,0) -- (#1+#3+6,0);
+  \draw[->, thick] (0,-3) -- (0,#2+#3+5);
+  \node[anchor=west] at (#1+#3+6.2,0.25) {$x$ (este)};
+  \node[anchor=south west] at (-1.4,#2+#3+5.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$D$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] ({#1+#3},0) -- ({#1+#3},#2);
+  \draw[dashed] (0,#2) -- ({#1+#3},#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above}{$T$}
+  \puntoSolo{{#1+#3},#2}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=north] at ({#1+#3},0) {$\pgfmathparse{int(#1+#3)}\pgfmathresult$};
+  \node[anchor=east] at (0,#2) {$#2$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCuatroLeftAxis}[3]{%
+\begin{tikzpicture}[scale=0.115,figbase]
+  \path[use as bounding box] (-5,-5) rectangle (#1+#3+9,#2+#3+8);
+  \draw[->, thick] (-3,0) -- (#1+#3+6,0);
+  \draw[->, thick] (0,-3) -- (0,#2+#3+5);
+  \node[anchor=west] at (#1+#3+6.2,0.25) {$x$ (este)};
+  \node[anchor=south west] at (-1.4,#2+#3+5.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$D$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above right}{$T$}
+  \puntoSolo{{#1-#3},#2}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCincoTop}[3]{%
+\begin{tikzpicture}[scale=0.40,figbase]
+  \path[use as bounding box] (-1,-3) rectangle (14,8);
+  \draw[->, thick] (-0.5,0) -- (13.2,0);
+  \draw[->, thick] (0,-2.45) -- (0,7.4);
+  \node[anchor=west] at (13.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.65,7.5) {$y$ (norte)};
+  \draw[dashed] (#1,0) -- (#1,{#2+#3});
+  \draw[dashed] (0,{#2+#3}) -- (#1,{#2+#3});
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{right}{$K$}
+  \puntoSolo{#1,{#2+#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+  \node[anchor=east] at (0,{#2+#3}) {$\pgfmathparse{int(#2+#3)}\pgfmathresult$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCincoBottomLabel}[3]{%
+\begin{tikzpicture}[scale=0.40,figbase]
+  \path[use as bounding box] (-1,-1) rectangle (14,8);
+  \draw[->, thick] (-0.5,0) -- (13.2,0);
+  \draw[->, thick] (0,-0.5) -- (0,7.4);
+  \node[anchor=west] at (13.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.65,7.5) {$y$ (norte)};
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[dashed] (0,{#2-#3}) -- (#1,{#2-#3});
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above right}{$K$}
+  \puntoSolo{#1,{#2-#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+  \node[anchor=east] at (0,{#2-#3}) {$\pgfmathparse{int(#2-#3)}\pgfmathresult$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafCincoBottomAxis}[3]{%
+\begin{tikzpicture}[scale=0.40,figbase]
+  \path[use as bounding box] (-1,-1) rectangle (14,8);
+  \draw[->, thick] (-0.5,0) -- (13.2,0);
+  \draw[->, thick] (0,-0.5) -- (0,7.4);
+  \node[anchor=west] at (13.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.65,7.5) {$y$ (norte)};
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above right}{$K$}
+  \puntoSolo{#1,{#2-#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafSeisTop}[3]{%
+\begin{tikzpicture}[scale=0.72,figbase]
+  \path[use as bounding box] (-0.9,-0.7) rectangle (6.8,3.8);
+  \draw[->, thick] (-0.35,0) -- (6.25,0);
+  \draw[->, thick] (0,-0.35) -- (0,3.45);
+  \node[anchor=west] at (6.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.2,3.5) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (#1,0) -- (#1,{#2+#3});
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[dashed] (0,{#2+#3}) -- (#1,{#2+#3});
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{right}{$S$}
+  \puntoSolo{#1,{#2+#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+  \node[anchor=east] at (0,{#2+#3}) {$\pgfmathparse{int(#2+#3)}\pgfmathresult$};
+\end{tikzpicture}}
+
+\newcommand{\opGrafSeisBottom}[3]{%
+\begin{tikzpicture}[scale=0.72,figbase]
+  \path[use as bounding box] (-0.9,-0.7) rectangle (6.8,3.8);
+  \draw[->, thick] (-0.35,0) -- (6.25,0);
+  \draw[->, thick] (0,-0.35) -- (0,3.45);
+  \node[anchor=west] at (6.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.2,3.5) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (#1,0) -- (#1,#2);
+  \draw[dashed] (0,#2) -- (#1,#2);
+  \draw[dashed] (0,{#2-#3}) -- (#1,{#2-#3});
+  \draw[line width=1.15pt, gray!65!black] (#1,#2) circle (#3);
+  \puntoEtiqueta{#1,#2}{above right}{$S$}
+  \puntoSolo{#1,{#2-#3}}
+  \node[anchor=north] at (#1,0) {$#1$};
+  \node[anchor=east] at (0,#2) {$#2$};
+  \node[anchor=east] at (0,{#2-#3}) {$\pgfmathparse{int(#2-#3)}\pgfmathresult$};
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{center}
+  {\Large \textbf{Mini Prueba Nacional Estandarizada Sumativa 2026}}\\
+  {\large Matem\'atica Secundaria -- Afirmaciones 1 y 2}\\[4pt]
+  {\small\textit{Elaborado por: Alberto Jim\'enez Ruiz}}\\
+  {\small Asesor Regional de Matem\'atica, DRE-Cartago}\\
+  {\small 2026}\\[8pt]
+  Nombre: \rule{7.5cm}{0.4pt}\hfill Fecha: \rule{3cm}{0.4pt}
+\end{center}
+
+\section*{Afirmaciones}
+\begin{tabular}{|p{0.95\textwidth}|}
+\hline
+1. Resuelve problemas relacionados con la representaci\'on de circunferencias de manera anal\'itica o gr\'afica. (4 pts)\\
+2. Resuelve problemas relacionados con traslaciones de circunferencias. (3 pts)\\
+\hline
+\end{tabular}
+
+\section*{Instrucciones}
+Seleccione la opci\'on que responde correctamente cada situaci\'on. Cada \'item tiene cuatro opciones: A, B, C y D.
+
+\begin{enumerate}[label=\textbf{\arabic*)}, itemsep=0.9cm]
+
+\Needspace{0.92\textheight}
+\item El alcance m\'aximo de la se\~nal inal\'ambrica que emite un dispositivo es $100$ m a su alrededor. La ubicaci\'on de ese dispositivo ($M$) es $200$ m al este y $150$ m al norte de la ubicaci\'on de una casa ($P$), la cual se considera como origen. \textquestiondown Cu\'al es la representaci\'on gr\'afica, cuyas unidades est\'an en metros, de la circunferencia correspondiente al alcance m\'aximo de la se\~nal por ese dispositivo?
+
+\begin{center}
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{A)}\hspace{0.35cm}\itemunoA
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{B)}\hspace{0.35cm}\itemunoB
+\end{minipage}
+
+\vspace{1.0cm}
+
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{C)}\hspace{0.35cm}\itemunoC
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{D)}\hspace{0.35cm}\itemunoD
+\end{minipage}
+\end{center}
+
+\Needspace{0.86\textheight}
+\item La siguiente representaci\'on gr\'afica, cuyas unidades est\'an en metros, muestra la ubicaci\'on de la habitaci\'on de una casa ($F$), de un tel\'efono celular ($G$) y de la circunferencia correspondiente al alcance m\'aximo de la se\~nal emitida por ese tel\'efono:
+
+\begin{center}
+\itemdosgrafico
+\end{center}
+
+De acuerdo con la informaci\'on anterior, \textquestiondown cu\'al de las siguientes representaciones algebraicas, cuyas unidades est\'an en metros, corresponde a esa circunferencia?
+
+\begin{enumerate}[label=\Alph*)]
+  \opcionmath{A}{(x+24)^2+(y+18)^2=144}
+  \opcionmath{B}{(x-24)^2+(y+18)^2=144}
+  \opcionmath{C}{(x-24)^2+(y-18)^2=144}
+  \opcionmath{D}{(x-12)^2+(y-18)^2=144}
+\end{enumerate}
+
+\Needspace{0.88\textheight}
+\item Los guarda parques de un parque nacional instalaron una antena que emite una se\~nal, la cual permite a tres estaciones de vigilancia de ese parque comunicarse entre s\'i. La siguiente representaci\'on gr\'afica, en la que las unidades est\'an en kil\'ometros, muestra la ubicaci\'on de las tres estaciones de vigilancia ($R$, $S$ y $T$), de la antena ($A$) y de la circunferencia que corresponde al alcance m\'aximo de la se\~nal que emite esa antena:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.16,figbase]
+  \path[use as bounding box] (-4,-4) rectangle (25,26);
+  \draw[->, thick] (-3,0) -- (23,0);
+  \draw[->, thick] (0,-3) -- (0,24);
+  \node[anchor=west] at (23.5,0.2) {$X$ (este)};
+  \node[anchor=south west] at (-3.8,24.5) {$Y$ (norte)};
+  \draw[line width=1.15pt, gray!65!black] (10,10) circle (10);
+  \draw[dashed] (10,0) -- (10,20);
+  \draw[dashed] (0,20) -- (10,20);
+  \puntoEtiqueta{10,10}{right}{$A$}
+  \puntoEtiqueta{10,20}{above}{$T$}
+  \puntoEtiqueta{10,0}{below}{$S$}
+  \puntoEtiqueta{0,10}{left}{$R$}
+  \node[anchor=east] at (0,20) {$20$};
+\end{tikzpicture}
+\end{center}
+
+De acuerdo con la informaci\'on anterior, \textquestiondown cu\'al de las siguientes representaciones algebraicas, en las que las unidades est\'an en kil\'ometros, corresponde al alcance m\'aximo de la se\~nal que emite esa antena?
+
+\begin{enumerate}[label=\Alph*)]
+  \opcionmath{A}{(x+10)^2+(y+10)^2=100}
+  \opcionmath{B}{(x-20)^2+(y-20)^2=100}
+  \opcionmath{C}{(x-10)^2+(y-10)^2=100}
+  \opcionmath{D}{(x-10)^2+(y-10)^2=10}
+\end{enumerate}
+
+\Needspace{0.92\textheight}
+\item El alcance m\'aximo de la se\~nal inal\'ambrica que emite un tel\'efono celular es $10$ m a su alrededor. La ubicaci\'on de ese tel\'efono ($T$) es $20$ m al este y $15$ m al norte de la ubicaci\'on del dormitorio principal ($D$) de una casa, el cual se considera como origen. \textquestiondown Cu\'al es la representaci\'on gr\'afica, en la que las unidades est\'an en metros, de la circunferencia que corresponde al alcance m\'aximo de la se\~nal que emite ese celular?
+
+\begin{center}
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{A)}\hspace{0.35cm}\opGrafCuatroTop{20}{15}{5}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{B)}\hspace{0.35cm}\opGrafCuatroRight{20}{15}{10}
+\end{minipage}
+
+\vspace{0.85cm}
+
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{C)}\hspace{0.35cm}\opGrafCuatroLeftAxis{20}{15}{20}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{D)}\hspace{0.35cm}\opGrafCuatroRight{15}{20}{10}
+\end{minipage}
+\end{center}
+
+\Needspace{0.9\textheight}
+\item Considere la siguiente representaci\'on gr\'afica, cuyas unidades est\'an en kil\'ometros, de la circunferencia correspondiente al alcance m\'aximo de la se\~nal emitida por una antena de telecomunicaciones ubicada en el pueblo $H$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42,figbase]
+  \path[use as bounding box] (-1,-1) rectangle (13,8);
+  \draw[->, thick] (-0.5,0) -- (12.4,0);
+  \draw[->, thick] (0,-0.5) -- (0,7.3);
+  \node[anchor=west] at (12.55,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.65,7.45) {$y$ (norte)};
+  \draw[dashed] (8,0) -- (8,3);
+  \draw[dashed] (0,3) -- (8,3);
+  \draw[line width=1.15pt, gray!65!black] (8,3) circle (3);
+  \puntoEtiqueta{8,3}{above}{$H$}
+  \puntoSolo{8,0}
+  \node[anchor=north] at (8,0) {$8$};
+  \node[anchor=east] at (0,3) {$3$};
+\end{tikzpicture}
+\end{center}
+
+De acuerdo con la informaci\'on anterior, para mejorar el servicio la empresa de telecomunicaciones traslad\'o la antena al pueblo $K$, el cual se ubica a $2$ km al norte de $H$. \textquestiondown Cu\'al es la representaci\'on gr\'afica, cuyas unidades est\'an en kil\'ometros, de la circunferencia correspondiente al alcance m\'aximo de la se\~nal emitida por la antena en la nueva ubicaci\'on?
+
+\begin{center}
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{A)}\hspace{0.35cm}\opGrafCincoTop{8}{1}{3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{B)}\hspace{0.35cm}\opGrafCincoBottomLabel{8}{5}{3}
+\end{minipage}
+
+\vspace{0.85cm}
+
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{C)}\hspace{0.35cm}\opGrafCincoBottomAxis{10}{3}{3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{D)}\hspace{0.35cm}\opGrafCincoBottomAxis{8}{3}{3}
+\end{minipage}
+\end{center}
+
+\Needspace{0.92\textheight}
+\item A continuaci\'on, se muestra la representaci\'on gr\'afica, en la que las unidades est\'an en kil\'ometros, de la ubicaci\'on ($P$) de un puerto, ($R$) de un barco y de la circunferencia que corresponde al alcance m\'aximo de la se\~nal que emite el radar de ese barco.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,figbase]
+  \path[use as bounding box] (-0.9,-0.7) rectangle (6.8,4);
+  \draw[->, thick] (-0.35,0) -- (6.25,0);
+  \draw[->, thick] (0,-0.35) -- (0,3.6);
+  \node[anchor=west] at (6.35,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.2,3.65) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$P$}
+  \draw[dashed] (4,0) -- (4,2);
+  \draw[dashed] (0,2) -- (4,2);
+  \draw[dashed] (0,1) -- (4,1);
+  \draw[line width=1.15pt, gray!65!black] (4,2) circle (1);
+  \puntoEtiqueta{4,2}{above right}{$R$}
+  \puntoSolo{4,1}
+  \node[anchor=north] at (4,0) {$4$};
+  \node[anchor=east] at (0,2) {$2$};
+  \node[anchor=east] at (0,1) {$1$};
+\end{tikzpicture}
+\end{center}
+
+De acuerdo con la informaci\'on anterior, si dos horas despu\'es la nueva ubicaci\'on ($S$) del barco es $1$ km al sur de ($R$), entonces, \textquestiondown cu\'al es la representaci\'on gr\'afica, en la que las unidades est\'an en kil\'ometros, de la circunferencia que corresponde al alcance m\'aximo de la se\~nal que emite el radar de ese barco en su nueva ubicaci\'on?
+
+\begin{center}
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{A)}\hspace{0.35cm}\opGrafSeisBottom{3}{2}{1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{B)}\hspace{0.35cm}\opGrafSeisTop{4}{1}{1}
+\end{minipage}
+
+\vspace{0.85cm}
+
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{C)}\hspace{0.35cm}\opGrafSeisTop{5}{1}{1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{D)}\hspace{0.35cm}\opGrafSeisBottom{4}{2}{1}
+\end{minipage}
+\end{center}
+
+\Needspace{0.72\textheight}
+\item Un dispositivo electr\'onico, que emite una se\~nal inal\'ambrica con forma circular, se ubica $10$ m al este y $5$ m al norte del laboratorio de una escuela. El alcance m\'aximo de la se\~nal emitida por ese dispositivo es de $5$ m a su alrededor.
+
+La siguiente representaci\'on gr\'afica, cuyas unidades est\'an en metros, muestra las ubicaciones $T$ del dispositivo, $L$ del laboratorio y $C$ de la circunferencia correspondiente al alcance m\'aximo de la se\~nal emitida por ese dispositivo:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.32,figbase]
+  \path[use as bounding box] (-2,-1.5) rectangle (18,13);
+  \draw[->, thick] (-1,0) -- (17,0);
+  \draw[->, thick] (0,-1) -- (0,12);
+  \node[anchor=west] at (17.25,0.08) {$x$ (este)};
+  \node[anchor=south west] at (-0.35,12.2) {$y$ (norte)};
+  \puntoEtiqueta{0,0}{below left}{$L$}
+  \draw[dashed] (10,0) -- (10,10);
+  \draw[dashed] (0,5) -- (10,5);
+  \draw[dashed] (0,10) -- (10,10);
+  \draw[line width=1.15pt, gray!65!black] (10,5) circle (5);
+  \puntoEtiqueta{10,5}{right}{$T$}
+  \puntoEtiqueta{10,10}{above right}{$C$}
+  \node[anchor=north] at (10,0) {$10$};
+  \node[anchor=east] at (0,5) {$5$};
+  \node[anchor=east] at (0,10) {$10$};
+\end{tikzpicture}
+\end{center}
+
+De acuerdo con la informaci\'on anterior, si desde su ubicaci\'on actual el dispositivo se traslada $5$ m al sur y $4$ metros al este, entonces, \textquestiondown cu\'al es la representaci\'on algebraica, cuyas unidades est\'an en metros, de la circunferencia correspondiente al alcance m\'aximo de la se\~nal emitida por el dispositivo en su nueva ubicaci\'on?
+
+\begin{enumerate}[label=\Alph*)]
+  \opcionmath{A}{(x-14)^2+y^2=25}
+  \opcionmath{B}{(x-15)^2+(y-5)^2=25}
+  \opcionmath{C}{(x-10)^2+(y-10)^2=25}
+  \opcionmath{D}{(x-5)^2+y^2=25}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Clave}
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\textbf{Item} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+\textbf{Clave} & B & C & C & B & B & B & A
+\end{tabular}
+\end{center}
+
+\end{document}

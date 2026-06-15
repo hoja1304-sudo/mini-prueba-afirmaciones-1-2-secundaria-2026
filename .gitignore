@@ -1,0 +1,13 @@
+.codex/
+$jobDir/
+$tmp/
+svg/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.tfm
+*.600gf
+Video1_ Ecuación de la circunferencia.mp4
+Video2_ Concepto Trasladación.mp4
