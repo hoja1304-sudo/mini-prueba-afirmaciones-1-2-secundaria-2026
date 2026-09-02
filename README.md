@@ -14,7 +14,8 @@ https://hoja1304-sudo.github.io/mini-prueba-afirmaciones-1-2-secundaria-2026/
 
 ## Archivos principales
 
-- `index.html`: entrada corta para GitHub Pages.
+- `index.html`: entrada corta para GitHub Pages; abre la versión vigente.
+- `MiniPruebasCreadas/1.2MiniPruebaSecundaria.html`: versión interactiva vigente.
 - `MiniPrueba_Afirmaciones_1_2_Secundaria_2026.html`: version interactiva.
 - `MiniPrueba_Afirmaciones_1_2_Secundaria_2026.pdf`: version PDF.
 - `MiniPrueba_Afirmaciones_1_2_Secundaria_2026.tex`: fuente LaTeX.
